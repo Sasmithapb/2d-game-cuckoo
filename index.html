@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuckoo Tachometer — Steampunk Action-Puzzle</title>
+  <link rel="icon" type="image/svg+xml" href="assets/crest.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Decorative Animated Backdrop Canvas for Menus -->
+    <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+    <!-- 1. MAIN MENU SCREEN -->
+    <section id="screen-menu" class="screen active" aria-label="Main Menu">
+      <div class="brass-panel menu-panel">
+        <div class="rivets" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="emblem-wrap">
+          <img src="assets/crest.svg" alt="Cuckoo Tachometer Crest" class="crest-img" />
+        </div>
+        <p class="subtitle-tag">HOROLOGICAL ACTION-PUZZLE</p>
+        <h1 class="game-title">CUCKOO TACHOMETER</h1>
+        <p class="menu-lore">
+          High in the ancient clockmaker's attic, twin flywheels strain against a restless mainspring.
+          Strike the pendulum chime in rhythm, command the friction chamber, and outmaneuver rogue cuckoo weights
+          before the mechanism hits redline.
+        </p>
+
+        <div class="menu-actions">
+          <button id="btn-play-now" class="brass-btn primary-btn">
+            <span class="btn-icon">&#9881;</span> Start Shift (Level 1)
+          </button>
+          <button id="btn-level-select" class="brass-btn">
+            <span class="btn-icon">&#9201;</span> Select Chamber (4 Levels)
+          </button>
+          <button id="btn-how-to-play" class="brass-btn">
+            <span class="btn-icon">&#128214;</span> Horologist Manual
+          </button>
+          <button id="btn-sound-menu" class="brass-btn subtle-btn" type="button">
+            Sound: <span class="sound-state-label">ON</span>
+          </button>
+        </div>
+
+        <div class="menu-footer">
+          <span>Controls: <strong>1 / 2</strong> Node &bull; <strong>SPACE</strong> Chime &bull; <strong>F</strong> Friction &bull; <strong>ESC</strong> Pause &bull; <strong>R</strong> Restart</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HOW TO PLAY SCREEN -->
+    <section id="screen-howto" class="screen" aria-label="How to Play">
+      <div class="brass-panel wide-panel">
+        <div class="rivets" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="screen-header">
+          <button id="btn-howto-back" class="brass-btn small-btn">&larr; Main Menu</button>
+          <h2>HOROLOGIST MANUAL</h2>
+          <span class="header-badge">FIELD GUIDE</span>
+        </div>
+
+        <div class="manual-grid">
+          <article class="manual-card">
+            <h3>1. Coupled Flywheels &amp; Redline</h3>
+            <p>
+              Two heavy brass flywheels (<strong>Node 1</strong> &amp; <strong>Node 2</strong>) are driven by the attic mainspring
+              and linked by a central coupling gear. Keep <strong>both</strong> flywheels below the
+              <span class="txt-danger">100 RPM Redline</span> until the shift timer expires.
+            </p>
+            <div class="zone-legend">
+              <span class="pill safe">0–64 Safe</span>
+              <span class="pill warn">65–87 Warning</span>
+              <span class="pill danger">88–100 Redline!</span>
+            </div>
+          </article>
+
+          <article class="manual-card">
+            <h3>2. Pendulum-Chime Timing</h3>
+            <p>
+              Select Node <strong>1</strong> or <strong>2</strong>, watch the swinging pendulum pass through the
+              <span class="txt-gold">Golden Chime Arc</span> at bottom center, and press <strong>SPACE</strong>
+              (or click <em>Strike Chime</em>). A <strong>Perfect Chime</strong> strongly brakes the selected flywheel.
+              Poorly timed strikes rattle the coupling shaft!
+            </p>
+          </article>
+
+          <article class="manual-card">
+            <h3>3. The Friction Chamber (Lv 2+)</h3>
+            <p>
+              Press <strong>F</strong> (or click the <em>Friction Switch</em>) to toggle states:
+            </p>
+            <ul>
+              <li><strong class="txt-amber">High Friction:</strong> Clamps brass pads to slow acceleration and bleed RPM, but builds brake heat. Overheating vents steam and forces a cooldown!</li>
+              <li><strong class="txt-cyan">Zero Friction:</strong> Cools the brakes rapidly and grants <strong>2&times; Chime Score</strong>, though flywheels accelerate faster.</li>
+            </ul>
+          </article>
+
+          <article class="manual-card">
+            <h3>4. Cuckoo Weights (Lv 3+)</h3>
+            <p>
+              Unsynchronized cuckoo weights descend along mechanical chain tracks. When a weight overlaps a node's
+              escapement zone, that node is temporarily <span class="txt-danger">BLOCKED</span> from chime strikes,
+              and passing weights tug the drive gears into sudden speed surges!
+            </p>
+          </article>
+        </div>
+
+        <div class="controls-table-box">
+          <h3>Keyboard &amp; Mouse Controls</h3>
+          <div class="controls-chips">
+            <div class="chip"><kbd>1</kbd> / <kbd>2</kbd><span>Select Node 1 or 2 (or click Flywheel)</span></div>
+            <div class="chip"><kbd>SPACE</kbd><span>Strike Pendulum Chime (or click Chime button / Pendulum)</span></div>
+            <div class="chip"><kbd>F</kbd><span>Toggle High / Zero Friction (or click Friction Switch)</span></div>
+            <div class="chip"><kbd>ESC</kbd><span>Pause / Resume Shift</span></div>
+            <div class="chip"><kbd>R</kbd><span>Restart Current Level</span></div>
+          </div>
+        </div>
+
+        <div class="screen-actions">
+          <button id="btn-howto-play" class="brass-btn primary-btn">Begin Level 1 &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LEVEL SELECTION SCREEN -->
+    <section id="screen-levels" class="screen" aria-label="Level Selection">
+      <div class="brass-panel wide-panel">
+        <div class="rivets" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="screen-header">
+          <button id="btn-levels-back" class="brass-btn small-btn">&larr; Main Menu</button>
+          <h2>SELECT ATTIC CHAMBER</h2>
+          <span class="header-badge">4 SHIFTS</span>
+        </div>
+
+        <div id="level-cards-container" class="levels-grid">
+          <!-- Populated dynamically by game.js with Level 1-4 plaques & saved best scores -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GAMEPLAY SCREEN -->
+    <section id="screen-gameplay" class="screen gameplay-screen" aria-label="Gameplay">
+      <!-- Top HUD -->
+      <header class="hud-top">
+        <div class="hud-block level-badge">
+          <span class="hud-label">CHAMBER</span>
+          <strong id="hud-level-title">LV 1: CLOCKWORK BASICS</strong>
+        </div>
+
+        <div class="hud-block meter-block" id="hud-meter-1">
+          <div class="meter-head">
+            <span>FLYWHEEL 1 <em id="hud-node1-tag" class="active-node-tag">ACTIVE</em></span>
+            <strong id="hud-speed-1">0 RPM</strong>
+          </div>
+          <div class="meter-track">
+            <div id="hud-bar-1" class="meter-fill safe" style="width: 20%;"></div>
+            <div class="redline-tick" title="Redline Limit"></div>
+          </div>
+        </div>
+
+        <div class="hud-block warning-block">
+          <div id="redline-lamp" class="warning-lamp safe" aria-live="polite">
+            <span class="lamp-bulb"></span>
+            <span id="redline-status-text">NOMINAL</span>
+          </div>
+        </div>
+
+        <div class="hud-block meter-block" id="hud-meter-2">
+          <div class="meter-head">
+            <span>FLYWHEEL 2 <em id="hud-node2-tag" class="active-node-tag hidden">ACTIVE</em></span>
+            <strong id="hud-speed-2">0 RPM</strong>
+          </div>
+          <div class="meter-track">
+            <div id="hud-bar-2" class="meter-fill safe" style="width: 20%;"></div>
+            <div class="redline-tick" title="Redline Limit"></div>
+          </div>
+        </div>
+
+        <div class="hud-block stats-block">
+          <div class="stat-pair">
+            <span class="hud-label">SCORE</span>
+            <strong id="hud-score">0</strong>
+          </div>
+          <div class="stat-pair">
+            <span class="hud-label">TIME</span>
+            <strong id="hud-timer">30.0s</strong>
+          </div>
+        </div>
+
+        <div class="hud-block hud-actions">
+          <button id="btn-hud-sound" class="icon-btn" title="Toggle Sound">&#128266;</button>
+          <button id="btn-hud-pause" class="brass-btn small-btn" title="Pause (ESC)">Pause</button>
+          <button id="btn-hud-restart" class="brass-btn small-btn danger-outline" title="Restart (R)">Restart</button>
+        </div>
+      </header>
+
+      <!-- Main 2D Canvas Stage -->
+      <main class="canvas-stage">
+        <canvas id="gameCanvas" width="1200" height="620"></canvas>
+
+        <!-- Tutorial / Live Event Banner -->
+        <div id="tutorial-banner" class="tutorial-banner hidden" aria-live="polite">
+          <span class="tut-badge">INSTRUCTION</span>
+          <p id="tutorial-text"></p>
+        </div>
+      </main>
+
+      <!-- Bottom Interactive Control Deck -->
+      <footer class="hud-bottom">
+        <div class="control-group">
+          <span class="control-caption">TACHOMETER NODE</span>
+          <div class="node-btn-pair">
+            <button id="btn-node-1" class="brass-btn control-btn selected" type="button">
+              <kbd>1</kbd> Node 1
+            </button>
+            <button id="btn-node-2" class="brass-btn control-btn" type="button">
+              <kbd>2</kbd> Node 2
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group pendulum-group">
+          <div class="timing-meta">
+            <span class="control-caption">PENDULUM TIMING</span>
+            <strong id="hud-pendulum-timing" class="timing-readout">ALIGNING...</strong>
+          </div>
+          <button id="btn-chime" class="brass-btn primary-btn chime-btn" type="button">
+            <kbd>SPACE</kbd> Strike Pendulum Chime
+          </button>
+        </div>
+
+        <div class="control-group friction-group">
+          <div class="friction-meta">
+            <span class="control-caption">FRICTION CHAMBER</span>
+            <div class="heat-bar-wrap" title="Brake Pad Heat">
+              <span>Heat</span>
+              <div class="heat-track"><div id="hud-heat-bar" class="heat-fill" style="width: 0%;"></div></div>
+            </div>
+          </div>
+          <button id="btn-friction" class="brass-btn control-btn friction-btn" type="button">
+            <kbd>F</kbd> <span id="hud-friction-label">STANDARD</span>
+          </button>
+        </div>
+
+        <div class="controls-strip" aria-label="Controls Reference">
+          <span><kbd>1</kbd><kbd>2</kbd> Select Node</span>
+          <span><kbd>SPACE</kbd> Chime</span>
+          <span><kbd>F</kbd> Friction</span>
+          <span><kbd>ESC</kbd> Pause</span>
+          <span><kbd>R</kbd> Restart</span>
+          <span class="mouse-hint">Click canvas controls or HUD buttons</span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- 5. PAUSE OVERLAY -->
+    <section id="screen-pause" class="screen overlay-screen" aria-label="Game Paused">
+      <div class="brass-panel modal-panel">
+        <div class="rivets" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <p class="subtitle-tag">ESCAPEMENT HALTED</p>
+        <h2>SHIFT PAUSED</h2>
+        <p id="pause-level-info" class="modal-sub">Level 1 — Clockwork Basics</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="brass-btn primary-btn">Resume Shift (ESC)</button>
+          <button id="btn-pause-restart" class="brass-btn">Restart Level (R)</button>
+          <button id="btn-pause-levels" class="brass-btn">Select Chamber</button>
+          <button id="btn-pause-menu" class="brass-btn subtle-btn">Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LEVEL COMPLETE SCREEN -->
+    <section id="screen-complete" class="screen overlay-screen" aria-label="Level Complete">
+      <div class="brass-panel modal-panel">
+        <div class="rivets" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <p class="subtitle-tag txt-safe">REGULATION SUCCESSFUL</p>
+        <h2 id="complete-title">CHAMBER STABILIZED!</h2>
+        <div id="complete-stars" class="stars-row" aria-label="Rating">★★★</div>
+        <div class="stats-summary">
+          <div class="summary-row"><span>Chamber Score</span><strong id="complete-score">0</strong></div>
+          <div class="summary-row"><span>Perfect Chimes</span><strong id="complete-perfects">0</strong></div>
+          <div class="summary-row"><span>Peak RPM</span><strong id="complete-peak">0 RPM</strong></div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-next-level" class="brass-btn primary-btn">Next Chamber &rarr;</button>
+          <button id="btn-complete-replay" class="brass-btn">Replay Level</button>
+          <button id="btn-complete-levels" class="brass-btn subtle-btn">Level Select</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GAME OVER SCREEN -->
+    <section id="screen-gameover" class="screen overlay-screen" aria-label="Game Over">
+      <div class="brass-panel modal-panel danger-panel">
+        <div class="rivets" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <p class="subtitle-tag txt-danger">REDLINE BREACH</p>
+        <h2>MECHANISM OVERLOAD</h2>
+        <p id="gameover-reason" class="modal-sub">Flywheel exceeded 100 RPM redline limit!</p>
+        <div class="stats-summary">
+          <div class="summary-row"><span>Score Achieved</span><strong id="gameover-score">0</strong></div>
+          <div class="summary-row"><span>Time Remaining</span><strong id="gameover-time">0.0s</strong></div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-gameover-retry" class="brass-btn primary-btn">Restart Immediately (R)</button>
+          <button id="btn-gameover-levels" class="brass-btn">Select Chamber</button>
+          <button id="btn-gameover-menu" class="brass-btn subtle-btn">Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FINAL VICTORY SCREEN -->
+    <section id="screen-victory" class="screen overlay-screen" aria-label="Final Victory">
+      <div class="brass-panel modal-panel victory-panel">
+        <div class="rivets" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="emblem-wrap small-emblem">
+          <img src="assets/crest.svg" alt="Grand Clock Crest" class="crest-img" />
+        </div>
+        <p class="subtitle-tag txt-gold">ALL FOUR CHAMBERS MASTERED</p>
+        <h2>GRAND CLOCK REGULATED!</h2>
+        <p class="modal-sub">
+          Midnight chimes ring cleanly across the attic. You tamed the coupled flywheels,
+          mastered the friction chamber, and outsmarted every rogue cuckoo weight!
+        </p>
+        <div class="stats-summary">
+          <div class="summary-row"><span>Grand Total Score</span><strong id="victory-total-score">0</strong></div>
+          <div class="summary-row"><span>Horologist Rank</span><strong id="victory-rank" class="txt-gold">MASTER HOROLOGIST</strong></div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-victory-replay" class="brass-btn primary-btn">Play Again From Level 1</button>
+          <button id="btn-victory-levels" class="brass-btn">Select Chamber</button>
+          <button id="btn-victory-menu" class="brass-btn subtle-btn">Main Menu</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

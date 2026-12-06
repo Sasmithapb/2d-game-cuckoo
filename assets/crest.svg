@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="brass" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffe799"/>
+      <stop offset="55%" stop-color="#c9933b"/>
+      <stop offset="100%" stop-color="#6b4416"/>
+    </radialGradient>
+    <radialGradient id="copper" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#f5a57a"/>
+      <stop offset="60%" stop-color="#b85d35"/>
+      <stop offset="100%" stop-color="#5a2410"/>
+    </radialGradient>
+  </defs>
+  <circle cx="64" cy="64" r="56" fill="#1e130c" stroke="url(#brass)" stroke-width="6"/>
+  <circle cx="64" cy="64" r="46" fill="none" stroke="#8a5d22" stroke-width="2" stroke-dasharray="6 4"/>
+  <!-- Gear teeth -->
+  <g fill="url(#brass)">
+    <rect x="60" y="2" width="8" height="10" rx="2"/>
+    <rect x="60" y="116" width="8" height="10" rx="2"/>
+    <rect x="2" y="60" width="10" height="8" rx="2"/>
+    <rect x="116" y="60" width="10" height="8" rx="2"/>
+    <rect x="18" y="18" width="9" height="9" rx="2" transform="rotate(45 22.5 22.5)"/>
+    <rect x="101" y="18" width="9" height="9" rx="2" transform="rotate(45 105.5 22.5)"/>
+    <rect x="18" y="101" width="9" height="9" rx="2" transform="rotate(45 22.5 105.5)"/>
+    <rect x="101" y="101" width="9" height="9" rx="2" transform="rotate(45 105.5 105.5)"/>
+  </g>
+  <!-- Tachometer arc -->
+  <path d="M 32 82 A 36 36 0 1 1 96 82" fill="none" stroke="#3fa34d" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 88 40 A 36 36 0 0 1 96 82" fill="none" stroke="#d93829" stroke-width="6" stroke-linecap="round"/>
+  <!-- Pendulum & Needle -->
+  <line x1="64" y1="64" x2="86" y2="42" stroke="#ffd26a" stroke-width="4" stroke-linecap="round"/>
+  <line x1="64" y1="64" x2="64" y2="98" stroke="url(#copper)" stroke-width="4"/>
+  <circle cx="64" cy="100" r="9" fill="url(#brass)" stroke="#3e240c" stroke-width="2"/>
+  <circle cx="64" cy="64" r="8" fill="url(#copper)" stroke="#ffd26a" stroke-width="2"/>
+</svg>
