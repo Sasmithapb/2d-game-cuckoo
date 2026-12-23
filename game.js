@@ -965,8 +965,11 @@
   // ------------------------------------------------------------------------
   // 10. VISUAL EFFECTS (Sparks, Steam, Floating Text)
   // ------------------------------------------------------------------------
+  const MAX_PARTICLES = 180;
+
   function spawnSparks(x, y, color, count = 12) {
     for (let i = 0; i < count; i++) {
+      if (particles.length >= MAX_PARTICLES) particles.shift();
       const ang = Math.random() * Math.PI * 2;
       const spd = 65 + Math.random() * 190;
       particles.push({
@@ -985,6 +988,7 @@
 
   function spawnSteam(x, y, count = 8) {
     for (let i = 0; i < count; i++) {
+      if (particles.length >= MAX_PARTICLES) particles.shift();
       particles.push({
         kind: 'steam',
         x: x + (Math.random() - 0.5) * 32,
