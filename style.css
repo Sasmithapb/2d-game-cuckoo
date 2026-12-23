@@ -705,6 +705,21 @@ kbd {
   color: var(--cream);
 }
 
+.combo-badge {
+  margin-top: 2px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #ffd97d, #c98c2b);
+  color: #1f1104;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  box-shadow: 0 0 8px rgba(255, 217, 125, 0.5);
+}
+.combo-badge.hidden {
+  display: none;
+}
+
 .hud-actions {
   gap: 6px;
 }

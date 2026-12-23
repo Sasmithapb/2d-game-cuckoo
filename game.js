@@ -332,6 +332,7 @@
   const redlineLamp = document.getElementById('redline-lamp');
   const redlineStatusText = document.getElementById('redline-status-text');
   const hudScore = document.getElementById('hud-score');
+  const hudComboBadge = document.getElementById('hud-combo-badge');
   const hudTimer = document.getElementById('hud-timer');
   const hudPendulumTiming = document.getElementById('hud-pendulum-timing');
   const hudFrictionLabel = document.getElementById('hud-friction-label');
@@ -1055,6 +1056,15 @@
 
     // Score & Timer
     hudScore.textContent = Math.round(score).toString();
+    if (hudComboBadge) {
+      if (comboStreak >= 2) {
+        const mult = Math.min(4, 1 + Math.floor((comboStreak - 1) / 2));
+        hudComboBadge.textContent = `x${mult} (${comboStreak})`;
+        hudComboBadge.classList.remove('hidden');
+      } else {
+        hudComboBadge.classList.add('hidden');
+      }
+    }
     hudTimer.textContent = `${remainingTime.toFixed(1)}s`;
     hudTimer.style.color = remainingTime <= 8 ? '#ff8b7d' : '#f7ead1';
 
