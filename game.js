@@ -263,6 +263,7 @@
 
   let pendulumPhase = 0;
   let pendulumAngle = 0;
+  let pendulumTrail = [];
   let pendulumTiming = 'ALIGNING'; // PERFECT | GOOD | MISS | BLOCKED | ALIGNING
   let chimeCooldown = 0;
   let lastChimeFeedback = { text: '', color: '#ffd97d', timer: 0 };
@@ -506,6 +507,7 @@
     activeNode = 0;
     pendulumPhase = -0.9;
     pendulumAngle = Math.sin(pendulumPhase) * 0.72;
+    pendulumTrail = [];
     chimeCooldown = 0;
     lastChimeFeedback = { text: '', color: '#ffd97d', timer: 0 };
 
@@ -695,6 +697,9 @@
     pendulumPhase += cfg.pendulumFreq * phaseMult * dt;
     const prevAngle = pendulumAngle;
     pendulumAngle = Math.sin(pendulumPhase) * 0.72;
+    const trailBob = getPendulumBobPos();
+    pendulumTrail.push({ x: trailBob.x, y: trailBob.y });
+    if (pendulumTrail.length > 9) pendulumTrail.shift();
     if ((prevAngle < 0 && pendulumAngle >= 0) || (prevAngle > 0 && pendulumAngle <= 0)) {
       sound.playTick(pendulumAngle >= 0 ? 1 : -1);
     }
@@ -1560,6 +1565,16 @@
     ctx.strokeStyle = '#2d1a08';
     ctx.lineWidth = 3;
     ctx.stroke();
+
+    // Pendulum motion trail for timing readability
+    for (let i = 0; i < pendulumTrail.length; i++) {
+      const tp = pendulumTrail[i];
+      const frac = (i + 1) / pendulumTrail.length;
+      ctx.beginPath();
+      ctx.arc(tp.x, tp.y, 18 * frac, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 217, 125, ${frac * 0.16})`;
+      ctx.fill();
+    }
 
     // Pendulum Bob
     const bobGrad = ctx.createRadialGradient(bob.x - 8, bob.y - 8, 4, bob.x, bob.y, 28);
