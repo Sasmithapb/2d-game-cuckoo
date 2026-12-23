@@ -1883,6 +1883,29 @@
     drawFrictionConsoleAndGrandDial();
     drawEffects();
 
+    // Brief level intro title flash during first 2.2 seconds
+    if (levelElapsed < 2.2 && gameState === 'PLAYING') {
+      const cfg = LEVELS[currentLevel - 1];
+      const alpha = levelElapsed < 0.4 ? levelElapsed / 0.4 : Math.max(0, 1 - (levelElapsed - 0.9) / 1.3);
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      ctx.fillStyle = 'rgba(20, 12, 6, 0.78)';
+      ctx.beginPath();
+      ctx.roundRect(350, 226, 500, 74, 12);
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#ffd97d';
+      ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 13px Consolas, monospace';
+      ctx.fillStyle = '#c9933b';
+      ctx.fillText(`CHAMBER 0${cfg.id}`, 600, 250);
+      ctx.font = 'bold 26px Georgia, serif';
+      ctx.fillStyle = '#ffd97d';
+      ctx.fillText(cfg.name.toUpperCase(), 600, 280);
+      ctx.restore();
+    }
+
     // Pulsing crimson vignette when either flywheel nears redline
     const maxRpm = Math.max(flywheels[0].speed, flywheels[1].speed);
     if (maxRpm >= 88 && gameState === 'PLAYING') {
