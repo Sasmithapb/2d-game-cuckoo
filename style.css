@@ -981,3 +981,13 @@ kbd {
     display: none;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .crest-img,
+  .warning-lamp.danger {
+    animation: none;
+  }
+  .screen {
+    transition: none;
+  }
+}
