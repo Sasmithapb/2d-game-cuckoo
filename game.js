@@ -289,6 +289,8 @@
   let levelElapsed = 0;
   let perfectChimesCount = 0;
   let totalChimesCount = 0;
+  let comboStreak = 0;
+  let maxComboStreak = 0;
   let tutorialStep = 0;
   let hasSwitchedNode = false;
   let hasStruckChime = false;
@@ -486,6 +488,8 @@
     levelElapsed = 0;
     perfectChimesCount = 0;
     totalChimesCount = 0;
+    comboStreak = 0;
+    maxComboStreak = 0;
     hasSwitchedNode = false;
     hasStruckChime = false;
     hasToggledFriction = false;
@@ -590,8 +594,9 @@
     const targetPos = NODE_POS[activeNode];
     const bobPos = getPendulumBobPos();
 
-    // Check cuckoo obstacle collision first!
+      // Check cuckoo obstacle collision first!
     if (isNodeBlocked(activeNode) || isPendulumObstructed()) {
+      comboStreak = 0;
       sound.playChime('BLOCKED');
       triggerShake(0.22, 7);
       target.speed = Math.min(redlineSpeed + 2, target.speed + 6.5);
@@ -607,20 +612,25 @@
 
     if (quality === 'PERFECT') {
       perfectChimesCount++;
+      comboStreak++;
+      maxComboStreak = Math.max(maxComboStreak, comboStreak);
+      const comboMult = Math.min(4, 1 + Math.floor((comboStreak - 1) / 2));
       const brakeAmount = currentLevel === 1 ? 23 : 21;
       target.speed = Math.max(8, target.speed - brakeAmount);
       // Slight calming transfer through the coupled shaft
       other.speed = Math.max(8, other.speed - 4.5);
 
-      const pts = 150 * scoreMult;
+      const pts = 150 * scoreMult * comboMult;
       score += pts;
       sound.playChime('PERFECT');
-      lastChimeFeedback = { text: `PERFECT CHIME! +${pts}`, color: '#ffd97d', timer: 0.85 };
-      addFloatingText(bobPos.x, bobPos.y - 36, `PERFECT! +${pts}`, '#ffd97d');
+      const comboLabel = comboStreak >= 2 ? ` x${comboMult} STREAK!` : '';
+      lastChimeFeedback = { text: `PERFECT CHIME! +${pts}${comboLabel}`, color: '#ffd97d', timer: 0.85 };
+      addFloatingText(bobPos.x, bobPos.y - 36, `PERFECT! +${pts}${comboLabel}`, '#ffd97d');
       addFloatingText(targetPos.x, targetPos.y - 115, `-${brakeAmount} RPM`, '#58e28c');
       spawnSparks(bobPos.x, bobPos.y, '#ffd97d', 24);
       spawnSparks(targetPos.x, targetPos.y, '#58e28c', 12);
     } else if (quality === 'GOOD') {
+      comboStreak = 0;
       const brakeAmount = 13;
       target.speed = Math.max(8, target.speed - brakeAmount);
 
@@ -632,6 +642,7 @@
       addFloatingText(targetPos.x, targetPos.y - 115, `-${brakeAmount} RPM`, '#8cefa8');
       spawnSparks(bobPos.x, bobPos.y, '#58e28c', 14);
     } else {
+      comboStreak = 0;
       // Off-beat strike rattles the coupling shaft and kicks the other flywheel!
       target.speed = Math.max(8, target.speed - 3);
       other.speed += 9.5;
