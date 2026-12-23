@@ -951,3 +951,27 @@ kbd {
     margin-left: 0;
   }
 }
+
+@media (max-width: 760px) {
+  .gameplay-screen {
+    padding: 6px;
+    gap: 6px;
+  }
+  .hud-top,
+  .hud-bottom {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .level-badge {
+    min-width: 140px;
+  }
+  .meter-block {
+    min-width: 130px;
+  }
+  .brass-panel {
+    padding: 20px 18px;
+  }
+  .controls-strip {
+    display: none;
+  }
+}
