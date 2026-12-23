@@ -1972,6 +1972,9 @@
       selectNode(1);
     } else if (key === 'f') {
       toggleFriction();
+    } else if (key === 'm') {
+      sound.toggle();
+      syncSoundLabels();
     } else if (code === 'Space') {
       evt.preventDefault();
       activatePendulumChime();
