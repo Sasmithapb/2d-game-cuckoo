@@ -1437,6 +1437,21 @@
       ctx.fill();
     }
 
+    // High-RPM rotational motion blur arcs inside flywheel well
+    if (fw.speed >= 65) {
+      const blurAlpha = Math.min(0.45, ((fw.speed - 65) / 35) * 0.45);
+      ctx.save();
+      ctx.strokeStyle = fw.speed >= 88 ? `rgba(255, 90, 70, ${blurAlpha})` : `rgba(255, 217, 125, ${blurAlpha})`;
+      ctx.lineWidth = 4;
+      for (let m = 0; m < 3; m++) {
+        const ma = m * ((Math.PI * 2) / 3);
+        ctx.beginPath();
+        ctx.arc(0, 0, pos.r - 36, ma, ma + 0.65);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
     // Center hub
     ctx.beginPath();
     ctx.arc(0, 0, 26, 0, Math.PI * 2);
