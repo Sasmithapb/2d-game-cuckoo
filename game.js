@@ -928,6 +928,9 @@
     document.getElementById('complete-stars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
     document.getElementById('complete-score').textContent = finalScore.toString();
     document.getElementById('complete-perfects').textContent = `${perfectChimesCount} / ${totalChimesCount}`;
+    const accuracy = totalChimesCount > 0 ? Math.round((perfectChimesCount / totalChimesCount) * 100) : 100;
+    const accEl = document.getElementById('complete-accuracy');
+    if (accEl) accEl.textContent = `${accuracy}%`;
     document.getElementById('complete-peak').textContent = `${Math.round(peak)} RPM`;
     setScreen('LEVEL_COMPLETE');
   }
