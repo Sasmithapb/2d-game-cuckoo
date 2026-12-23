@@ -2149,6 +2149,17 @@
   document.getElementById('btn-howto-back').addEventListener('click', () => setScreen('MENU'));
   document.getElementById('btn-howto-play').addEventListener('click', () => startLevel(1));
   document.getElementById('btn-levels-back').addEventListener('click', () => setScreen('MENU'));
+  const btnResetProgress = document.getElementById('btn-reset-progress');
+  if (btnResetProgress) {
+    btnResetProgress.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (_) {}
+      sessionScoreByLevel = {};
+      sound.playUiClick();
+      renderLevelCards();
+    });
+  }
 
   // Gameplay HUD buttons (blur after click so SPACE doesn't re-trigger focused buttons)
   const blurWrap = (fn) => (e) => {

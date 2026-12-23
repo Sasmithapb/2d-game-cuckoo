@@ -518,6 +518,12 @@ kbd {
   color: var(--muted-gold);
 }
 
+.level-select-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
 /* ---------- Gameplay Screen Layout ---------- */
 .gameplay-screen {
   flex-direction: column;
