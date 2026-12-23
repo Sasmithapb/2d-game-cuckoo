@@ -284,6 +284,7 @@
   let particles = [];
   let floatingTexts = [];
   let backgroundGears = [];
+  let dustMotes = [];
   let shakeTimer = 0;
   let shakeIntensity = 0;
   let levelElapsed = 0;
@@ -1099,6 +1100,14 @@
       { x: 960, y: 175, r: 42, teeth: 10, speed: 0.44, color: '#4d2b16' },
       { x: 600, y: 265, r: 86, teeth: 16, speed: 0.3, color: '#462a14' }
     ];
+    dustMotes = Array.from({ length: 28 }, () => ({
+      x: Math.random() * CANVAS_W,
+      y: Math.random() * 490,
+      r: 1 + Math.random() * 2.2,
+      vx: -6 + Math.random() * 12,
+      vy: 4 + Math.random() * 10,
+      alpha: 0.12 + Math.random() * 0.28
+    }));
   }
 
   function drawGear(c, x, y, radius, teeth, angle, fill, stroke, hubColor = '#2a180d') {
@@ -1250,6 +1259,16 @@
     const t = performance.now() * 0.001;
     backgroundGears.forEach((g) => {
       drawGear(ctx, g.x, g.y, g.r, g.teeth, t * g.speed, g.color, '#7a5223', '#1d1109');
+    });
+
+    // Ambient floating attic dust motes
+    dustMotes.forEach((m) => {
+      const mx = ((m.x + t * m.vx) % CANVAS_W + CANVAS_W) % CANVAS_W;
+      const my = ((m.y + t * m.vy) % 490 + 490) % 490;
+      ctx.fillStyle = `rgba(255, 228, 170, ${m.alpha})`;
+      ctx.beginPath();
+      ctx.arc(mx, my, m.r, 0, Math.PI * 2);
+      ctx.fill();
     });
   }
 
