@@ -293,6 +293,7 @@
   let shakeTimer = 0;
   let shakeIntensity = 0;
   let levelElapsed = 0;
+  let lastGrandPhase = 1;
   let perfectChimesCount = 0;
   let totalChimesCount = 0;
   let comboStreak = 0;
@@ -495,6 +496,7 @@
     remainingTime = cfg.duration;
     score = 0;
     levelElapsed = 0;
+    lastGrandPhase = 1;
     perfectChimesCount = 0;
     totalChimesCount = 0;
     comboStreak = 0;
@@ -807,6 +809,16 @@
 
     // 4. Coupled Flywheel Speed Dynamics
     const grandMult = getGrandClockPhaseMultiplier(levelElapsed);
+    if (currentLevel === 4) {
+      const currentPhase = Math.min(4, Math.floor(levelElapsed / 15) + 1);
+      if (currentPhase > lastGrandPhase) {
+        lastGrandPhase = currentPhase;
+        sound.playTone(261.63, 0.55, 'triangle', 0.16, 0);
+        sound.playTone(392.0, 0.5, 'sine', 0.12, 0.05);
+        addFloatingText(600, 145, `GRAND CLOCK PHASE ${currentPhase}!`, '#ffd97d');
+        triggerShake(0.2, 5);
+      }
+    }
     const wave1 = Math.sin(levelElapsed * cfg.surgeFreq);
     const wave2 = Math.cos(levelElapsed * cfg.surgeFreq * 1.27 + 0.8);
 
