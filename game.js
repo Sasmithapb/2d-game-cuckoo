@@ -172,6 +172,10 @@
       this.playTone(nodeIndex === 0 ? 440 : 523.25, 0.09, 'triangle', 0.09, 0);
     }
 
+    playUiClick() {
+      this.playTone(620, 0.055, 'triangle', 0.06, 0);
+    }
+
     playFrictionToggle(state) {
       if (state === 'HIGH') {
         this.playTone(220, 0.16, 'sawtooth', 0.09, 0);
@@ -2095,8 +2099,14 @@
   }
 
   document.getElementById('btn-play-now').addEventListener('click', () => startLevel(1));
-  document.getElementById('btn-level-select').addEventListener('click', () => setScreen('LEVEL_SELECT'));
-  document.getElementById('btn-how-to-play').addEventListener('click', () => setScreen('HOW_TO_PLAY'));
+  document.getElementById('btn-level-select').addEventListener('click', () => {
+    sound.playUiClick();
+    setScreen('LEVEL_SELECT');
+  });
+  document.getElementById('btn-how-to-play').addEventListener('click', () => {
+    sound.playUiClick();
+    setScreen('HOW_TO_PLAY');
+  });
   document.getElementById('btn-sound-menu').addEventListener('click', () => {
     sound.toggle();
     syncSoundLabels();
