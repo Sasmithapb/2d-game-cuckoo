@@ -1517,6 +1517,16 @@
     }
 
     // Escapement Connection Socket above flywheel
+    if (blocked) {
+      const pulseR = 24 + Math.sin(performance.now() * 0.018) * 5;
+      ctx.beginPath();
+      ctx.arc(pos.escX, pos.escY, pulseR, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255, 82, 66, 0.85)';
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([6, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
     ctx.beginPath();
     ctx.arc(pos.escX, pos.escY, 17, 0, Math.PI * 2);
     ctx.fillStyle = blocked ? '#7a1912' : isSelected ? '#ffd97d' : '#4e3117';
