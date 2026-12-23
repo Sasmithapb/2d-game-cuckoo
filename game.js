@@ -940,10 +940,14 @@
       // Final Victory!
       const progress = loadProgress();
       let total = 0;
+      let totalStars = 0;
       LEVELS.forEach((l) => {
         total += sessionScoreByLevel[l.id] || progress.bestScores[l.id] || 0;
+        totalStars += progress.bestStars[l.id] || 0;
       });
       document.getElementById('victory-total-score').textContent = total.toString();
+      const starsEl = document.getElementById('victory-total-stars');
+      if (starsEl) starsEl.textContent = `${totalStars} / ${LEVELS.length * 3} ★`;
       const rank = total >= 12000 ? 'GRANDMASTER HOROLOGIST' : total >= 8000 ? 'MASTER CLOCKMAKER' : 'JOURNEYMAN REGULATOR';
       document.getElementById('victory-rank').textContent = rank;
       setScreen('VICTORY');
