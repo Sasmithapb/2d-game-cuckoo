@@ -246,6 +246,12 @@ h2 {
   box-shadow: 0 1px 0 #190d06;
 }
 
+.brass-btn:focus-visible,
+.icon-btn:focus-visible {
+  outline: 2px solid var(--brass-bright);
+  outline-offset: 2px;
+}
+
 .brass-btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
