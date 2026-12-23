@@ -148,7 +148,7 @@
           <strong id="hud-level-title">LV 1: CLOCKWORK BASICS</strong>
         </div>
 
-        <div class="hud-block meter-block" id="hud-meter-1">
+        <div class="hud-block meter-block" id="hud-meter-1" role="status" aria-label="Flywheel 1 Speed Meter">
           <div class="meter-head">
             <span>FLYWHEEL 1 <em id="hud-node1-tag" class="active-node-tag">ACTIVE</em></span>
             <strong id="hud-speed-1">0 RPM</strong>
@@ -166,7 +166,7 @@
           </div>
         </div>
 
-        <div class="hud-block meter-block" id="hud-meter-2">
+        <div class="hud-block meter-block" id="hud-meter-2" role="status" aria-label="Flywheel 2 Speed Meter">
           <div class="meter-head">
             <span>FLYWHEEL 2 <em id="hud-node2-tag" class="active-node-tag hidden">ACTIVE</em></span>
             <strong id="hud-speed-2">0 RPM</strong>
@@ -189,9 +189,9 @@
         </div>
 
         <div class="hud-block hud-actions">
-          <button id="btn-hud-sound" class="icon-btn" title="Toggle Sound">&#128266;</button>
-          <button id="btn-hud-pause" class="brass-btn small-btn" title="Pause (ESC)">Pause</button>
-          <button id="btn-hud-restart" class="brass-btn small-btn danger-outline" title="Restart (R)">Restart</button>
+          <button id="btn-hud-sound" class="icon-btn" title="Toggle Sound (M)" aria-label="Toggle Sound">&#128266;</button>
+          <button id="btn-hud-pause" class="brass-btn small-btn" title="Pause (ESC)" aria-label="Pause Game">Pause</button>
+          <button id="btn-hud-restart" class="brass-btn small-btn danger-outline" title="Restart (R)" aria-label="Restart Level">Restart</button>
         </div>
       </header>
 
