@@ -1866,6 +1866,38 @@
     };
   }
 
+  // Update cursor to pointer when hovering interactive canvas controls
+  canvas.addEventListener('mousemove', (evt) => {
+    if (gameState !== 'PLAYING') {
+      canvas.style.cursor = 'default';
+      return;
+    }
+    const pt = getCanvasCoords(evt);
+    let overInteractive = false;
+    for (let i = 0; i < 2; i++) {
+      const np = NODE_POS[i];
+      if (Math.hypot(pt.x - np.x, pt.y - np.y) <= np.r + 24) {
+        overInteractive = true;
+        break;
+      }
+    }
+    if (!overInteractive && Math.hypot(pt.x - FRICTION_LEVER_ZONE.x, pt.y - FRICTION_LEVER_ZONE.y) <= FRICTION_LEVER_ZONE.r + 16) {
+      overInteractive = true;
+    }
+    if (!overInteractive) {
+      const bob = getPendulumBobPos();
+      const inChimeBtn =
+        pt.x >= CHIME_BTN_ZONE.x - CHIME_BTN_ZONE.w / 2 &&
+        pt.x <= CHIME_BTN_ZONE.x + CHIME_BTN_ZONE.w / 2 &&
+        pt.y >= CHIME_BTN_ZONE.y - CHIME_BTN_ZONE.h / 2 &&
+        pt.y <= CHIME_BTN_ZONE.y + CHIME_BTN_ZONE.h / 2;
+      const nearBob = Math.hypot(pt.x - bob.x, pt.y - bob.y) <= 55;
+      const nearChimeArc = Math.hypot(pt.x - 600, pt.y - 440) <= 130;
+      if (inChimeBtn || nearBob || nearChimeArc) overInteractive = true;
+    }
+    canvas.style.cursor = overInteractive ? 'pointer' : 'default';
+  });
+
   canvas.addEventListener('click', (evt) => {
     if (gameState !== 'PLAYING') return;
     sound.init();
