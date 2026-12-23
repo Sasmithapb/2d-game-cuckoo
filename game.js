@@ -904,6 +904,9 @@
 
   function triggerLevelComplete() {
     sound.playLevelComplete();
+    spawnSparks(NODE_POS[0].x, NODE_POS[0].y, '#ffd97d', 28);
+    spawnSparks(NODE_POS[1].x, NODE_POS[1].y, '#ffd97d', 28);
+    spawnSparks(600, 300, '#58e28c', 22);
     const peak = Math.max(flywheels[0].peakSpeed, flywheels[1].peakSpeed);
     const finalScore = Math.round(score + (100 - peak) * 8);
     score = finalScore;
