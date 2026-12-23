@@ -1883,6 +1883,18 @@
     drawFrictionConsoleAndGrandDial();
     drawEffects();
 
+    // Pulsing crimson vignette when either flywheel nears redline
+    const maxRpm = Math.max(flywheels[0].speed, flywheels[1].speed);
+    if (maxRpm >= 88 && gameState === 'PLAYING') {
+      const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.012);
+      const strength = Math.min(0.45, ((maxRpm - 88) / 12) * 0.35 + pulse * 0.14);
+      const vGrad = ctx.createRadialGradient(CANVAS_W / 2, CANVAS_H / 2, 260, CANVAS_W / 2, CANVAS_H / 2, 700);
+      vGrad.addColorStop(0, 'rgba(255, 45, 30, 0)');
+      vGrad.addColorStop(1, `rgba(220, 35, 25, ${strength})`);
+      ctx.fillStyle = vGrad;
+      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+    }
+
     ctx.restore();
   }
 
