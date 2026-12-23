@@ -735,6 +735,11 @@
           spawnSparks(NODE_POS[0].x, NODE_POS[0].y + 104, '#f5b942', 1);
           spawnSparks(NODE_POS[1].x, NODE_POS[1].y + 104, '#f5b942', 1);
         }
+        // Rising heat haze steam when brake pads grow hot
+        if (frictionHeat > 55 && Math.random() < 0.22) {
+          spawnSteam(NODE_POS[0].x, NODE_POS[0].y + 98, 1);
+          spawnSteam(NODE_POS[1].x, NODE_POS[1].y + 98, 1);
+        }
 
         if (frictionHeat >= 100) {
           // Overheat forces cooldown!
