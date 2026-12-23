@@ -622,6 +622,16 @@ kbd {
   box-shadow: 0 0 10px rgba(255, 77, 61, 0.75);
 }
 
+.peak-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 240, 190, 0.85);
+  box-shadow: 0 0 4px rgba(255, 217, 125, 0.8);
+  pointer-events: none;
+}
+
 .redline-tick {
   position: absolute;
   top: 0;

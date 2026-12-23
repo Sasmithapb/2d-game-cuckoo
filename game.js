@@ -325,6 +325,8 @@
   const hudSpeed2 = document.getElementById('hud-speed-2');
   const hudBar1 = document.getElementById('hud-bar-1');
   const hudBar2 = document.getElementById('hud-bar-2');
+  const hudPeak1 = document.getElementById('hud-peak-1');
+  const hudPeak2 = document.getElementById('hud-peak-2');
   const hudNode1Tag = document.getElementById('hud-node1-tag');
   const hudNode2Tag = document.getElementById('hud-node2-tag');
   const redlineLamp = document.getElementById('redline-lamp');
@@ -1034,6 +1036,9 @@
 
     hudBar2.style.width = `${Math.min(100, s2)}%`;
     hudBar2.className = `meter-fill ${c2}`;
+
+    if (hudPeak1) hudPeak1.style.left = `${Math.min(99, flywheels[0].peakSpeed)}%`;
+    if (hudPeak2) hudPeak2.style.left = `${Math.min(99, flywheels[1].peakSpeed)}%`;
 
     // Redline central warning lamp
     const maxS = Math.max(s1, s2);
